@@ -66,4 +66,4 @@ Content lives in `content/` as markdown (`featured/`, `jobs/`, `projects/`) and 
 
 ## 🙏 Credits
 
-The design is based on [v4](https://github.com/bchiang7/v4) by [Brittany Chiang](https://brittanychiang.com). This version has been rebuilt on Vite, React 19 and Bun, with prerendered pages and performance improvements.
+The design is based on [v4](https://github.com/bchiang7/v4) by Brittany Chiang. This version has been rebuilt on Vite, React 19 and Bun, with prerendered pages and performance improvements.
