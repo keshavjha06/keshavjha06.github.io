@@ -67,8 +67,9 @@ const Footer = () => (
     <StyledCredit tabIndex="-1">
       <a href="https://github.com/bchiang7/v4">
         <div>
-          Designed &amp; Built by Brittany Chiang<br></br>
-          Revised by Keshav Jha
+          Design by Brittany Chiang
+          <br />
+          Built by Keshav Jha
         </div>
       </a>
     </StyledCredit>

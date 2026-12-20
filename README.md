@@ -12,10 +12,6 @@
   <img alt="Demo" src="https://raw.githubusercontent.com/keshavjha06/keshavjha06.github.io/main/src/images/demo.png" />
 </div>
 
-### TL;DR
-
-Yes, you can fork this repo. Please give proper credit by linking back to [brittanychiang.com](https://brittanychiang.com). Thanks!
-
 ## 🛠 Installation & Set Up
 
 This project uses [Bun](https://bun.sh) as its package manager and script runner.
@@ -67,3 +63,7 @@ Content lives in `content/` as markdown (`featured/`, `jobs/`, `projects/`) and 
 | Lightest Slate | ![#ccd6f6](https://placehold.co/15x15/ccd6f6/ccd6f6.png) `#ccd6f6` |
 | White          | ![#e6f1ff](https://placehold.co/15x15/e6f1ff/e6f1ff.png) `#e6f1ff` |
 | Green          | ![#64ffda](https://placehold.co/15x15/64ffda/64ffda.png) `#64ffda` |
+
+## 🙏 Credits
+
+The design is based on [v4](https://github.com/bchiang7/v4) by [Brittany Chiang](https://brittanychiang.com), used under the MIT License. This version has been rebuilt on Vite, React 19 and Bun, with prerendered pages and performance improvements.
