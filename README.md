@@ -5,7 +5,7 @@
   Personal Portfolio Website
 </h1>
 <p align="center">
-  The fourth iteration of <a href="https://keshavjha06.github.io/" target="_blank">keshavjha06.github.io</a> built with <a href="https://vite.dev/" target="_blank">Vite</a> + React (SWC) and hosted with <a href="https://pages.github.com/" target="_blank">Github Pages</a>
+  My personal portfolio, <a href="https://keshavjha06.github.io/" target="_blank">keshavjha06.github.io</a>, built with <a href="https://vite.dev/" target="_blank">Vite</a>, React 19 and <a href="https://bun.sh" target="_blank">Bun</a>, prerendered to static HTML and hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>
 </p>
 
 <div align="center">
