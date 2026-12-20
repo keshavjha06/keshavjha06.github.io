@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://keshavjha06.github.io/sitemap-index.xml
-Host: https://keshavjha06.github.io
+Sitemap: https://keshavjha06.github.io/sitemap.xml
