@@ -1,1 +1,1 @@
-module.exports = require('@upstatement/prettier-config');
+export { default } from '@upstatement/prettier-config';

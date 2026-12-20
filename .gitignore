@@ -1,11 +1,9 @@
-# Project dependencies
-.cache
+# Dependencies
 node_modules
-yarn-error.log
-package-lock.json
 
-# Build directory
-/public
+# Build output
+/dist
+/dist-ssr
+
 .DS_Store
-
-.vscode/
+.vscode/_

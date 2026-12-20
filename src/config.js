@@ -1,4 +1,12 @@
-module.exports = {
+export const siteMetadata = {
+  title: 'Keshav Jha',
+  description: 'Keshav Jha is a SDET, who loves learning new things.',
+  siteUrl: 'https://keshavjha06.github.io',
+  image: '/og.png', // Path to an image in the 'public' folder
+  twitterUsername: '@keshavjha06',
+};
+
+const config = {
   email: 'keshavjha0610@gmail.com',
 
   socialMedia: [
@@ -61,3 +69,6 @@ module.exports = {
     viewOffset: { top: 0, right: 0, bottom: 0, left: 0 },
   }),
 };
+
+export const { email, socialMedia, navLinks, colors, srConfig } = config;
+export default config;

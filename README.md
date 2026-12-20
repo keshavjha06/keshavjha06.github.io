@@ -5,55 +5,50 @@
   Personal Portfolio Website
 </h1>
 <p align="center">
-  The fourth iteration of <a href="https://keshavjha06.github.io/" target="_blank">keshavjha06.github.io</a> built with <a href="https://www.gatsbyjs.org/" target="_blank">Gatsby</a> and hosted with <a href="https://pages.github.com/" target="_blank">Github Pages</a>
+  The fourth iteration of <a href="https://keshavjha06.github.io/" target="_blank">keshavjha06.github.io</a> built with <a href="https://vite.dev/" target="_blank">Vite</a> + React (SWC) and hosted with <a href="https://pages.github.com/" target="_blank">Github Pages</a>
 </p>
 
 <div align="center">
   <img alt="Demo" src="https://raw.githubusercontent.com/keshavjha06/keshavjha06.github.io/main/src/images/demo.png" />
 </div>
 
-### TL;DR
-
-Yes, you can fork this repo. Please give proper credit by linking back to [brittanychiang.com](https://brittanychiang.com). Thanks!
-
 ## 🛠 Installation & Set Up
 
-1. Install the Gatsby CLI
+This project uses [Bun](https://bun.sh) as its package manager and script runner.
+
+1. Install Bun
 
    ```sh
-   npm install -g gatsby-cli
+   brew install oven-sh/bun/bun
    ```
 
-2. Install and use the correct version of Node using [NVM](https://github.com/nvm-sh/nvm)
+2. Install dependencies
 
    ```sh
-   nvm install --force
+   bun install
    ```
 
-3. Build using Gatsby
+3. Start the development server (http://localhost:5173)
 
    ```sh
-   gatsby build
+   bun dev
    ```
 
-4. Start the development server (localhost)
-
-   ```sh
-   npm start
-   ```
+Content lives in `content/` as markdown (`featured/`, `jobs/`, `projects/`) and is loaded at build time by `scripts/vite-plugin-content.js`.
 
 ## 🚀 Building and Running for Production (GitHub Pages)
 
-1. Generate a full static production build
+1. Generate a static production build in `dist/` (every route is prerendered to HTML)
 
    ```sh
-   gatsby build
+   bun run build
+   bun run preview
    ```
 
-2. Push to production
+2. Push to production (publishes `dist/` to the `gh-pages` branch)
 
    ```sh
-   npm run deploy
+   bun run deploy
    ```
 
 ## 🎨 Color Reference
@@ -68,3 +63,7 @@ Yes, you can fork this repo. Please give proper credit by linking back to [britt
 | Lightest Slate | ![#ccd6f6](https://placehold.co/15x15/ccd6f6/ccd6f6.png) `#ccd6f6` |
 | White          | ![#e6f1ff](https://placehold.co/15x15/e6f1ff/e6f1ff.png) `#e6f1ff` |
 | Green          | ![#64ffda](https://placehold.co/15x15/64ffda/64ffda.png) `#64ffda` |
+
+## 🙏 Credits
+
+The design is based on [v4](https://github.com/bchiang7/v4) by [Brittany Chiang](https://brittanychiang.com). This version has been rebuilt on Vite, React 19 and Bun, with prerendered pages and performance improvements.

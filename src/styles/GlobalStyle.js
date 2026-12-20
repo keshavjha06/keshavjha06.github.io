@@ -2,7 +2,6 @@ import { createGlobalStyle } from 'styled-components';
 import fonts from './fonts';
 import variables from './variables';
 import TransitionStyles from './TransitionStyles';
-import PrismStyles from './PrismStyles';
 
 const GlobalStyle = createGlobalStyle`
   ${fonts};
@@ -25,32 +24,22 @@ const GlobalStyle = createGlobalStyle`
     color: var(--lightest-slate);
   }
 
-  /* Provide basic, default focus styles.*/
   :focus {
     outline: 2px dashed var(--green);
     outline-offset: 3px;
   }
 
-  /*
-    Remove default focus styles for mouse users ONLY if
-    :focus-visible is supported on this platform.
-  */
+  /* Hide the focus outline for mouse users where :focus-visible is supported. */
   :focus:not(:focus-visible) {
     outline: none;
     outline-offset: 0px;
   }
 
-  /*
-    Optionally: If :focus-visible is supported on this
-    platform, provide enhanced focus styles for keyboard
-    focus.
-  */
   :focus-visible {
     outline: 2px dashed var(--green);
     outline-offset: 3px;
   }
 
-  /* Scrollbar Styles */
   html {
     scrollbar-width: thin;
     scrollbar-color: var(--dark-slate) var(--navy);
@@ -84,7 +73,7 @@ const GlobalStyle = createGlobalStyle`
       font-size: var(--fz-lg);
     }
 
-    &.hidden {
+    html.is-loading & {
       overflow: hidden;
     }
 
@@ -228,11 +217,18 @@ const GlobalStyle = createGlobalStyle`
   }
 
   img,
-  svg,
-  .gatsby-image-wrapper {
+  svg {
     width: 100%;
     max-width: 100%;
     vertical-align: middle;
+  }
+
+  img {
+    height: auto;
+  }
+
+  picture {
+    display: contents;
   }
 
   img[alt=""],
@@ -439,13 +435,7 @@ const GlobalStyle = createGlobalStyle`
     }
   }
 
-  .gatsby-image-outer-wrapper {
-    height: 100%;
-  }
-
   ${TransitionStyles};
-
-  ${PrismStyles};
 `;
 
 export default GlobalStyle;

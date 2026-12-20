@@ -1,48 +1,71 @@
 import { css } from 'styled-components';
 
-// https://reactcommunity.org/react-transition-group/css-transition
-
 const TransitionStyles = css`
-  /* Fade up */
-  .fadeup-enter {
-    opacity: 0.01;
-    transform: translateY(20px);
-    transition: opacity 300ms var(--easing), transform 300ms var(--easing);
+  @keyframes fadeup {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  .fadeup-enter-active {
-    opacity: 1;
-    transform: translateY(0px);
-    transition: opacity 300ms var(--easing), transform 300ms var(--easing);
+  @keyframes fadedown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
-  /* Fade down */
-  .fadedown-enter {
-    opacity: 0.01;
-    transform: translateY(-20px);
-    transition: opacity 300ms var(--easing), transform 300ms var(--easing);
+  @keyframes fadein {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
   }
 
-  .fadedown-enter-active {
-    opacity: 1;
-    transform: translateY(0px);
-    transition: opacity 300ms var(--easing), transform 300ms var(--easing);
-  }
+  @media (prefers-reduced-motion: no-preference) {
+    .anim-fadeup,
+    .anim-fadedown,
+    .anim-fade {
+      animation-duration: 300ms;
+      animation-timing-function: var(--easing);
+      animation-delay: var(--delay, 0ms);
+      animation-fill-mode: backwards;
+    }
 
-  /* Fade */
-  .fade-enter {
-    opacity: 0;
-  }
-  .fade-enter-active {
-    opacity: 1;
-    transition: opacity 300ms var(--easing);
-  }
-  .fade-exit {
-    opacity: 1;
-  }
-  .fade-exit-active {
-    opacity: 0;
-    transition: opacity 300ms var(--easing);
+    .anim-fadeup {
+      animation-name: fadeup;
+    }
+
+    .anim-fadedown {
+      animation-name: fadedown;
+    }
+
+    .anim-fade {
+      animation-name: fadein;
+    }
+
+    /* Delays are timed to follow the intro loader; speed them up without it. */
+    html.no-intro .anim-fadeup,
+    html.no-intro .anim-fadedown,
+    html.no-intro .anim-fade {
+      animation-delay: calc(var(--delay, 0ms) * 0.3);
+    }
+
+    html.is-loading .anim-fadeup,
+    html.is-loading .anim-fadedown,
+    html.is-loading .anim-fade {
+      animation-play-state: paused;
+    }
   }
 `;
 
