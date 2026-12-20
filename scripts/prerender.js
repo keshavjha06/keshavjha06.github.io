@@ -36,7 +36,10 @@ for (const route of routes) {
   const { html, head } = render(route);
   const page = template
     .replace('<!--app-head-->', `${fontPreloads}\n${head}`)
-    .replace('<!--app-html-->', html);
+    .replace(
+      '<div id="app"><!--app-html--></div>',
+      `<div id="app" data-route="${route}">${html}</div>`,
+    );
 
   const file = path.join(dist, outFile(route));
   fs.mkdirSync(path.dirname(file), { recursive: true });

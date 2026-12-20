@@ -1,6 +1,6 @@
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router';
-import App from './App';
+import App, { routeFor } from './App';
 
 const app = (
   <BrowserRouter>
@@ -10,10 +10,14 @@ const app = (
 
 const container = document.getElementById('app');
 
-if (container.hasChildNodes()) {
-  // React 19 re-adds <title>/<meta> on hydration; drop the prerendered copies.
-  document.head.querySelectorAll('[data-prerender]').forEach(el => el.remove());
+// React re-adds <title>/<meta> itself; drop the prerendered copies.
+document.head.querySelectorAll('[data-prerender]').forEach(el => el.remove());
+
+// Hydrate only HTML prerendered for this URL. A host may serve another page's
+// HTML (e.g. a fallback to index.html), which would not match.
+if (container.dataset.route === routeFor(location.pathname)) {
   hydrateRoot(container, app);
 } else {
+  container.replaceChildren();
   createRoot(container).render(app);
 }

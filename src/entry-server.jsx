@@ -1,9 +1,9 @@
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router';
 import { ServerStyleSheet } from 'styled-components';
-import App from './App';
+import App, { paths } from './App';
 
-export const routes = ['/', '/archive', '/404'];
+export const routes = [...paths, '/404'];
 
 // React 19 puts <title>/<meta>/<link> at the start of the output; move them to <head>.
 const HOISTED = /^(?:<title>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)+/;
