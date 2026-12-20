@@ -14,7 +14,6 @@ const Layout = ({ children, title }) => {
   const location = useLocation();
   const isHome = location.pathname === '/';
 
-  // Sets target="_blank" rel="noopener noreferrer" on external links
   const handleExternalLinks = () => {
     const allLinks = Array.from(document.querySelectorAll('a'));
     if (allLinks.length > 0) {
@@ -29,7 +28,7 @@ const Layout = ({ children, title }) => {
 
   useEffect(() => {
     if (location.hash) {
-      const id = location.hash.substring(1); // location.hash without the '#'
+      const id = location.hash.substring(1);
       setTimeout(() => {
         const el = document.getElementById(id);
         if (el) {
