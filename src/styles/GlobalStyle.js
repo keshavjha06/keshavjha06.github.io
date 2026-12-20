@@ -84,7 +84,8 @@ const GlobalStyle = createGlobalStyle`
       font-size: var(--fz-lg);
     }
 
-    &.hidden {
+    /* Lock scrolling while the intro loader is showing. */
+    html.is-loading & {
       overflow: hidden;
     }
 
@@ -228,11 +229,20 @@ const GlobalStyle = createGlobalStyle`
   }
 
   img,
-  svg,
-  .gatsby-image-wrapper {
+  svg {
     width: 100%;
     max-width: 100%;
     vertical-align: middle;
+  }
+
+  img {
+    /* Keep the aspect ratio from the width/height attributes. */
+    height: auto;
+  }
+
+  picture {
+    /* Lay out the <img> as if the <picture> wrapper weren't there. */
+    display: contents;
   }
 
   img[alt=""],
@@ -437,10 +447,6 @@ const GlobalStyle = createGlobalStyle`
       text-transform: uppercase;
       letter-spacing: 0.1em;
     }
-  }
-
-  .gatsby-image-outer-wrapper {
-    height: 100%;
   }
 
   ${TransitionStyles};
