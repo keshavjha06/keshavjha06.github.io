@@ -1,7 +1,6 @@
 import { css } from 'styled-components';
 
-// Fonts are subset to Latin (plus a few typographic symbols) and shipped as
-// woff2 only, which every current browser supports.
+// Subset to Latin: characters outside it fall back to a system font.
 import CalibreRegular from '@fonts/Calibre/Calibre-Regular.woff2';
 import CalibreMedium from '@fonts/Calibre/Calibre-Medium.woff2';
 import CalibreSemibold from '@fonts/Calibre/Calibre-Semibold.woff2';

@@ -1,6 +1,4 @@
-// The Gatsby version of this site registered an offline service worker at
-// /sw.js. This replacement clears its caches and unregisters itself so
-// returning visitors get the current site instead of a stale cached copy.
+// Removes the offline service worker the old Gatsby site registered at /sw.js.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => {
   event.waitUntil(

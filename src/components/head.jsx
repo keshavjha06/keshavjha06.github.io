@@ -1,7 +1,7 @@
 import { useLocation } from 'react-router';
 import { siteMetadata } from '@config';
 
-// React 19 hoists <title> and <meta> rendered anywhere into the document <head>.
+// React 19 hoists these tags into <head>.
 
 const Head = ({ title = null, description = null, image = null }) => {
   const { pathname } = useLocation();

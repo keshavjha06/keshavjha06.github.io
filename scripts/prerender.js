@@ -1,5 +1,3 @@
-// Renders every route to static HTML in dist/ so GitHub Pages serves real
-// markup (for SEO and first paint), then writes sitemap.xml.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -14,7 +12,6 @@ const { render, routes } = await import(path.join(ssrDir, 'entry-server.js'));
 const { siteMetadata } = await import(path.join(root, 'src/config.js'));
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-// Preload the fonts used above the fold so text renders in them sooner.
 const PRELOAD_FONTS = ['Calibre-Regular', 'Calibre-Semibold', 'SFMono-Regular'];
 const assets = fs.readdirSync(path.join(dist, 'assets'));
 const fontPreloads = PRELOAD_FONTS.map(name => {

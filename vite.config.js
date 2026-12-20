@@ -27,7 +27,7 @@ export default defineConfig({
     },
   },
   ssr: {
-    // Bundle these so the prerender step doesn't depend on their CJS/ESM interop.
+    // Avoids CJS/ESM interop issues when prerendering.
     noExternal: ['styled-components'],
   },
 });

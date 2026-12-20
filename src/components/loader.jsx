@@ -1,9 +1,7 @@
 import styled from 'styled-components';
 import { IconLoader } from '@components/icons';
 
-// Intro animation drawn over the (already rendered) home page. Whether it
-// shows is decided before first paint by the inline script in index.html,
-// which adds `is-loading` to <html> for 3.5s on the first visit of a session.
+// Shown while <html> has `is-loading`, set by the inline script in index.html.
 const inOutQuart = 'cubic-bezier(0.77, 0, 0.175, 1)';
 
 const StyledLoader = styled.div`

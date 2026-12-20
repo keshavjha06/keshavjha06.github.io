@@ -161,7 +161,6 @@ const Nav = ({ isHome }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Animate in on the home page only, staggered 100ms apart.
   const enter = (type, delay) => (isHome ? anim(type, delay) : {});
   const logoAnim = enter('fade', 100);
 

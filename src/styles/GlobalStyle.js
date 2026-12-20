@@ -84,7 +84,6 @@ const GlobalStyle = createGlobalStyle`
       font-size: var(--fz-lg);
     }
 
-    /* Lock scrolling while the intro loader is showing. */
     html.is-loading & {
       overflow: hidden;
     }
@@ -236,12 +235,10 @@ const GlobalStyle = createGlobalStyle`
   }
 
   img {
-    /* Keep the aspect ratio from the width/height attributes. */
     height: auto;
   }
 
   picture {
-    /* Lay out the <img> as if the <picture> wrapper weren't there. */
     display: contents;
   }
 

@@ -1,6 +1,3 @@
-// Renders an image imported with vite-imagetools' `as=picture` query: AVIF and
-// WebP sources in several widths, plus width/height so the layout doesn't
-// shift while it loads.
 const Picture = ({ image, alt, sizes, className, loading = 'lazy' }) => (
   <picture>
     {Object.entries(image.sources).map(([format, srcSet]) => (

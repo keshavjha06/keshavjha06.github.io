@@ -253,7 +253,6 @@ const Projects = () => {
           <StyledProject
             key={i}
             ref={el => (revealProjects.current[i] = el)}
-            // Projects added by "Show More" fade up one after another.
             {...(i >= GRID_LIMIT ? anim('fadeup', (i - GRID_LIMIT) * 100) : {})}>
             {projectInner(node)}
           </StyledProject>

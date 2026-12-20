@@ -1,9 +1,5 @@
 import { css } from 'styled-components';
 
-// Entrance animations, done in CSS so they run on the prerendered HTML before
-// any JavaScript loads. Add a class (`anim-fadeup`, `anim-fadedown`,
-// `anim-fade`) and set `--delay` to stagger. While the intro loader is
-// showing (`html.is-loading`), they wait at their first frame.
 const TransitionStyles = css`
   @keyframes fadeup {
     from {
@@ -58,8 +54,7 @@ const TransitionStyles = css`
       animation-name: fadein;
     }
 
-    /* The staggered delays are timed to follow the intro loader; without it,
-       play the same sequence faster. */
+    /* Delays are timed to follow the intro loader; speed them up without it. */
     html.no-intro .anim-fadeup,
     html.no-intro .anim-fadedown,
     html.no-intro .anim-fade {

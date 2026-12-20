@@ -1,5 +1,3 @@
-// Replaces Gatsby's GraphQL data layer: reads the markdown in /content at build
-// time and exposes it as the virtual module `virtual:content`.
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -50,7 +48,6 @@ export default function content({ dir = 'content' } = {}) {
         frontmatter.date = frontmatter.date.toISOString().slice(0, 10);
       }
       if (frontmatter.cover) {
-        // Responsive AVIF/WebP versions; rendered by src/components/picture.jsx.
         const cover = path.resolve(path.dirname(file), frontmatter.cover);
         const name = `__cover${imports.length}`;
         imports.push(
