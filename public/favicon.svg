@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -2 94 94">
+  <polygon
+    points="39 0 0 22 0 67 39 90 78 68 78 23"
+    fill="#0a192f"
+    stroke="#0a192f"
+    stroke-width="3"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M26.75,30.3 L31.85,30.3 L31.85,43.8 L44.55,30.3 L50.75,30.3 L37.85,44 L51.25,61 L44.75,61 L34.05,47.2 L31.85,49.5 L31.85,61 L26.75,61 Z"
+    fill="#64ffda"
+  />
+</svg>
