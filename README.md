@@ -5,7 +5,7 @@
   Personal Portfolio Website
 </h1>
 <p align="center">
-  My personal portfolio, <a href="https://keshavjha06.github.io/" target="_blank">keshavjha06.github.io</a>, built with <a href="https://vite.dev/" target="_blank">Vite</a>, React 19 and <a href="https://bun.sh" target="_blank">Bun</a>, prerendered to static HTML and hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>
+  My personal portfolio, <a href="https://keshavjha06.github.io/" target="_blank">keshavjha06.github.io</a>, built with <a href="https://vite.dev/" target="_blank">Vite</a>, <a href="https://react.dev" target="_blank">React</a> and <a href="https://bun.sh" target="_blank">Bun</a>, prerendered to static HTML and hosted on <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>
 </p>
 
 <div align="center">
@@ -66,4 +66,4 @@ Content lives in `content/` as markdown (`featured/`, `jobs/`, `projects/`) and 
 
 ## 🙏 Credits
 
-The design is based on [v4](https://github.com/bchiang7/v4) by Brittany Chiang. This version has been rebuilt on Vite, React 19 and Bun, with prerendered pages and performance improvements.
+The design is based on [v4](https://github.com/bchiang7/v4) by Brittany Chiang. This version has been rebuilt on Vite, React and Bun, with prerendered pages and performance improvements.

@@ -22,7 +22,6 @@ export default [
     rules: {
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'off',
-      // React 19 no longer checks propTypes.
       'react/prop-types': 'off',
       'react/no-unknown-property': ['error', { ignore: ['transitionDelay'] }],
       'no-unused-vars': 'error',

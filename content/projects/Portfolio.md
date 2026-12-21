@@ -1,13 +1,13 @@
 ---
 date: '2024-01-04'
-title: 'Portfolio Website v1'
+title: 'Portfolio Website'
 github: 'https://github.com/keshavjha06/Portfolio'
 external: 'https://keshavjha06.github.io/'
 tech:
-  - Gatsby
   - React
-  - JavaScript
-  - GraphQL
+  - Vite
+  - Bun
+  - styled-components
 showInProjects: true
 ---
 

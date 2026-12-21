@@ -1,4 +1,3 @@
-// Removes the offline service worker the old Gatsby site registered at /sw.js.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', event => {
   event.waitUntil(

@@ -5,7 +5,6 @@ import App, { paths } from './App';
 
 export const routes = [...paths, '/404'];
 
-// React 19 puts <title>/<meta>/<link> at the start of the output; move them to <head>.
 const HOISTED = /^(?:<title>[^<]*<\/title>|<(?:meta|link)\b[^>]*>)+/;
 
 export function render(url) {
