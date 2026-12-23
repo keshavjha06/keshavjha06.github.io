@@ -1,269 +1,104 @@
-import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router';
-import { projects as allProjects } from 'virtual:content';
+import { featured, projects } from 'virtual:content';
 import styled from 'styled-components';
-import { srConfig } from '@config';
-import sr from '@utils/sr';
-import { Icon } from '@components/icons';
-import { anim } from '@utils';
-import { usePrefersReducedMotion } from '@hooks';
+import Picture from '@components/picture';
+import ProjectLinks from '@components/project-links';
+import ProjectList from '@components/project-list';
 
-const StyledProjectsSection = styled.section`
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+const listed = projects.filter(({ frontmatter }) => frontmatter.showInProjects !== false);
 
-  h2 {
-    font-size: clamp(24px, 5vw, var(--fz-heading));
+const Section = styled.section`
+  padding: var(--band) var(--gutter);
+
+  > h2 {
+    margin-bottom: clamp(28px, 4vw, 48px);
   }
 
-  .archive-link {
-    font-family: var(--font-mono);
-    font-size: var(--fz-sm);
-    &:after {
-      bottom: 0.1em;
-    }
+  > h3 {
+    margin: clamp(56px, 7vw, 88px) 0 24px;
+    font-size: 28px;
   }
 
-  .projects-grid {
-    ${({ theme }) => theme.mixins.resetList};
+  .all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-top: 20px;
+    font-weight: 600;
+  }
+`;
+
+const Showcase = styled.div`
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px 32px;
+
+  article:first-child {
+    grid-column: 1 / -1;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    grid-gap: 15px;
-    position: relative;
-    margin-top: 50px;
-
-    @media (max-width: 1080px) {
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-    }
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    gap: 32px;
+    align-items: end;
   }
 
-  .more-button {
-    ${({ theme }) => theme.mixins.button};
-    margin: 80px auto 0;
-  }
-`;
-
-const StyledProject = styled.li`
-  position: relative;
-  cursor: default;
-  transition: var(--transition);
-
-  @media (prefers-reduced-motion: no-preference) {
-    &:hover,
-    &:focus-within {
-      .project-inner {
-        transform: translateY(-7px);
-      }
-    }
+  img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    object-position: top;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
   }
 
-  a {
-    position: relative;
-    z-index: 1;
+  h3 {
+    margin: 18px 0 8px;
+    font-size: clamp(24px, 3vw, 34px);
   }
 
-  .project-inner {
-    ${({ theme }) => theme.mixins.boxShadow};
-    ${({ theme }) => theme.mixins.flexBetween};
-    flex-direction: column;
-    align-items: flex-start;
-    position: relative;
-    height: 100%;
-    padding: 2rem 1.75rem;
-    border-radius: var(--border-radius);
-    background-color: var(--light-navy);
-    transition: var(--transition);
-    overflow: auto;
+  .tech {
+    margin-top: 10px;
+    color: var(--muted);
+    font: 400 14px/1.5 var(--mono);
   }
 
-  .project-top {
-    ${({ theme }) => theme.mixins.flexBetween};
-    margin-bottom: 35px;
-
-    .folder {
-      color: var(--green);
-      svg {
-        width: 40px;
-        height: 40px;
-      }
+  @media (max-width: 720px) {
+    &,
+    article:first-child {
+      grid-template-columns: minmax(0, 1fr);
     }
 
-    .project-links {
-      display: flex;
-      align-items: center;
-      margin-right: -10px;
-      color: var(--light-slate);
-
-      a {
-        ${({ theme }) => theme.mixins.flexCenter};
-        padding: 5px 7px;
-
-        &.external {
-          svg {
-            width: 22px;
-            height: 22px;
-            margin-top: -4px;
-          }
-        }
-
-        svg {
-          width: 20px;
-          height: 20px;
-        }
-      }
-    }
-  }
-
-  .project-title {
-    margin: 0 0 10px;
-    color: var(--lightest-slate);
-    font-size: var(--fz-xxl);
-
-    a {
-      position: static;
-
-      &:before {
-        content: '';
-        display: block;
-        position: absolute;
-        z-index: 0;
-        width: 100%;
-        height: 100%;
-        top: 0;
-        left: 0;
-      }
-    }
-  }
-
-  .project-description {
-    color: var(--light-slate);
-    font-size: 17px;
-
-    a {
-      ${({ theme }) => theme.mixins.inlineLink};
-    }
-  }
-
-  .project-tech-list {
-    display: flex;
-    align-items: flex-end;
-    flex-grow: 1;
-    flex-wrap: wrap;
-    padding: 0;
-    margin: 20px 0 0 0;
-    list-style: none;
-
-    li {
-      font-family: var(--font-mono);
-      font-size: var(--fz-xxs);
-      line-height: 1.75;
-
-      &:not(:last-of-type) {
-        margin-right: 15px;
-      }
+    article:first-child {
+      gap: 0;
     }
   }
 `;
 
-const Projects = () => {
-  const [showMore, setShowMore] = useState(false);
-  const revealTitle = useRef(null);
-  const revealArchiveLink = useRef(null);
-  const revealProjects = useRef([]);
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    sr.reveal(revealTitle.current, srConfig());
-    sr.reveal(revealArchiveLink.current, srConfig());
-    revealProjects.current.forEach((ref, i) => sr.reveal(ref, srConfig(i * 100)));
-  }, []);
-
-  const GRID_LIMIT = 6;
-  const projects = allProjects.filter(({ frontmatter }) => frontmatter.showInProjects !== false);
-  const firstSix = projects.slice(0, GRID_LIMIT);
-  const projectsToShow = showMore ? projects : firstSix;
-
-  const projectInner = node => {
-    const { frontmatter, html } = node;
-    const { github, external, title, tech } = frontmatter;
-
-    return (
-      <div className="project-inner">
-        <header>
-          <div className="project-top">
-            <div className="folder">
-              <Icon name="Folder" />
-            </div>
-            <div className="project-links">
-              {github && (
-                <a href={github} aria-label="GitHub Link" target="_blank" rel="noreferrer">
-                  <Icon name="GitHub" />
-                </a>
-              )}
-              {external && (
-                <a
-                  href={external}
-                  aria-label="External Link"
-                  className="external"
-                  target="_blank"
-                  rel="noreferrer">
-                  <Icon name="External" />
-                </a>
-              )}
-            </div>
+const Projects = () => (
+  <Section id="projects">
+    <h2>Things I&apos;ve built</h2>
+    <Showcase>
+      {featured.map(({ frontmatter, html }, i) => (
+        <article key={frontmatter.title}>
+          <Picture
+            image={frontmatter.cover}
+            sizes={i ? '(max-width: 720px) 95vw, 580px' : '(max-width: 720px) 95vw, 770px'}
+            alt={`Screenshot of ${frontmatter.title}`}
+          />
+          <div>
+            <h3>{frontmatter.title}</h3>
+            <div dangerouslySetInnerHTML={{ __html: html }} />
+            <p className="tech">{frontmatter.tech.join(', ')}</p>
+            <ProjectLinks project={frontmatter} />
           </div>
-
-          <h3 className="project-title">
-            <a href={external} target="_blank" rel="noreferrer">
-              {title}
-            </a>
-          </h3>
-
-          <div className="project-description" dangerouslySetInnerHTML={{ __html: html }} />
-        </header>
-
-        <footer>
-          {tech && (
-            <ul className="project-tech-list">
-              {tech.map((tech, i) => (
-                <li key={i}>{tech}</li>
-              ))}
-            </ul>
-          )}
-        </footer>
-      </div>
-    );
-  };
-
-  return (
-    <StyledProjectsSection>
-      <h2 ref={revealTitle}>Other Noteworthy Projects</h2>
-
-      <Link className="inline-link archive-link" to="/archive" ref={revealArchiveLink}>
-        View Complete List of Projects/Codes
-      </Link>
-
-      <ul className="projects-grid">
-        {projectsToShow.map((node, i) => (
-          <StyledProject
-            key={i}
-            ref={el => (revealProjects.current[i] = el)}
-            {...(i >= GRID_LIMIT ? anim('fadeup', (i - GRID_LIMIT) * 100) : {})}>
-            {projectInner(node)}
-          </StyledProject>
-        ))}
-      </ul>
-
-      <button className="more-button" onClick={() => setShowMore(!showMore)}>
-        Show {showMore ? 'Less' : 'More'}
-      </button>
-    </StyledProjectsSection>
-  );
-};
+        </article>
+      ))}
+    </Showcase>
+    <h3>More projects</h3>
+    <ProjectList projects={listed} />
+    <Link to="/archive" className="all">
+      See the full archive, including test frameworks
+    </Link>
+  </Section>
+);
 
 export default Projects;

@@ -1,9 +1,8 @@
 ---
-date: '2019-02-04'
+date: '2020-02-04'
 title: 'Associate QA Analyst'
 company: 'Openplay Technologies'
 range: 'Feb 2020 - June 2021'
-url: 'https://www.openplaytech.com/'
 ---
 
 - Analyzed business requirements and functional specifications to define a comprehensive test strategy, including test environments, testing phases, and entry/exit criteria.

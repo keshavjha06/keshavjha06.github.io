@@ -1,20 +1,17 @@
-import styled from 'styled-components';
-import { Layout, Hero, About, Jobs, Featured, Projects, Contact } from '@components';
-
-const StyledMainContainer = styled.main`
-  counter-reset: section;
-`;
+import Layout from '@components/layout';
+import Hero from '@components/sections/hero';
+import About from '@components/sections/about';
+import Experience from '@components/sections/experience';
+import Projects from '@components/sections/projects';
+import Contact from '@components/sections/contact';
 
 const IndexPage = () => (
   <Layout>
-    <StyledMainContainer className="fillHeight">
-      <Hero />
-      <About />
-      <Jobs />
-      <Featured />
-      <Projects />
-      <Contact />
-    </StyledMainContainer>
+    <Hero />
+    <About />
+    <Experience />
+    <Projects />
+    <Contact />
   </Layout>
 );
 

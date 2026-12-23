@@ -10,7 +10,7 @@ url: 'https://www.ggwp.com/'
 
 - Built a Playwright + Page Object Model (POM) UI automation framework from scratch, supporting 3 environments.
 
-- Migrated the legacy test suite in **8 weeks**, scaling it to **636 automated tests** and reducing fixed waits by **87%**.
+- Migrated the legacy test suite in **8 weeks**, scaling it to **700 automated tests** and reducing fixed waits by **87%**.
 
 - Implemented a Jenkins CI pipeline with tag-based test execution, production write safeguards, and ESLint quality gates.
 

@@ -1,97 +1,184 @@
+import { useRef, useState } from 'react';
 import styled from 'styled-components';
-import { anim, navDelay } from '@utils';
+import Button from '@components/button';
 import { email } from '@config';
 
-const StyledHeroSection = styled.section`
-  ${({ theme }) => theme.mixins.flexCenter};
-  flex-direction: column;
-  align-items: flex-start;
-  min-height: 100vh;
-  height: 100vh;
-  padding: 0;
+// Fills 53 columns x 12 rows on desktop.
+const TESTS = 636;
+const BLAST_RADIUS = 2.3;
 
-  @media (max-height: 700px) and (min-width: 700px), (max-width: 360px) {
-    height: auto;
-    padding-top: var(--nav-height);
+const Field = styled.section`
+  padding: clamp(40px, 6vw, 76px) var(--gutter) clamp(32px, 4vw, 48px);
+  background: ${({ $broken }) => ($broken ? 'var(--fail)' : 'var(--pass)')};
+  color: var(--on-field);
+  transition: background-color 0.25s;
+
+  .hello {
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 550;
   }
 
   h1 {
-    margin: 0 0 30px 4px;
-    color: var(--green);
-    font-family: var(--font-mono);
-    font-size: clamp(var(--fz-sm), 5vw, var(--fz-md));
-    font-weight: 400;
+    max-width: 13em;
+    margin: 12px 0 28px;
+    font-size: clamp(42px, 8vw, 96px);
+    font-weight: 800;
+    font-stretch: 116%;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+  }
 
-    @media (max-width: 480px) {
-      margin: 0 0 20px 2px;
+  .intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 28px 48px;
+    align-items: end;
+  }
+
+  .intro p {
+    max-width: 36em;
+    font-size: clamp(17px, 1.6vw, 19px);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .caption {
+    margin-top: 14px;
+    font: 400 14px/1.5 var(--mono);
+  }
+
+  @media (max-width: 860px) {
+    .intro {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
+`;
 
-  h3 {
-    margin-top: 5px;
-    color: var(--slate);
-    line-height: 0.9;
+const Grid = styled.div`
+  display: grid;
+  grid-template-columns: repeat(53, minmax(0, 1fr));
+  gap: clamp(2px, 0.3vw, 4px);
+  margin-top: clamp(32px, 4vw, 52px);
+  cursor: crosshair;
+
+  i {
+    aspect-ratio: 1;
+    background: #fff;
+    opacity: 0.3;
   }
 
-  p {
-    margin: 20px 0 0;
-    max-width: 540px;
+  i:nth-child(3n + 1) {
+    opacity: 0.42;
   }
 
-  .highlight {
-    color: var(--green);
+  i:nth-child(7n + 2) {
+    opacity: 0.62;
   }
 
-  .email-link {
-    ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+  i:nth-child(11n + 5) {
+    opacity: 0.2;
+  }
+
+  i:hover {
+    opacity: 1;
+  }
+
+  i.failed {
+    background: #1d0705;
+    opacity: 1;
+  }
+
+  @media (max-width: 720px) {
+    grid-template-columns: repeat(30, minmax(0, 1fr));
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: run 1.5s steps(53) both;
+  }
+
+  @keyframes run {
+    from {
+      clip-path: inset(0 100% 0 0);
+    }
+    to {
+      clip-path: inset(0);
+    }
   }
 `;
 
 const Hero = () => {
-  const one = <h1>Namaste! I&apos;m</h1>;
-  const two = <h2 className="big-heading">Keshav Jha</h2>;
-  const three = <h3 className="medium-heading">I break things before your users do.</h3>;
-  const four = (
-    <>
-      <p>
-        I am a <span className="highlight">SDET</span> with experience designing and implementing
-        robust automation solutions across web, mobile, API, and database layers. I specialize in
-        building scalable and maintainable test frameworks using{' '}
-        <a href="https://playwright.dev/">Playwright</a>,{' '}
-        <a href="https://selenium.dev/">Selenium</a> and <a href="https://appium.io/">Appium</a>.
-      </p>
+  const grid = useRef(null);
+  const [run, setRun] = useState(0);
+  const [failure, setFailure] = useState(null);
 
-      <p>
-        My focus is on combining strong automation practices with functional testing expertise and
-        comprehensive API automation to deliver reliable, high-quality software and confidence
-        throughout the software development lifecycle.
-      </p>
+  const breakAt = index => {
+    const columns = getComputedStyle(grid.current).gridTemplateColumns.split(' ').length;
+    setFailure({ index, columns });
+  };
 
-      <p>
-        Currently working as a Senior QA Engineer at{' '}
-        <a href="https://www.ggwp.com/" target="_blank" rel="noreferrer">
-          GGWP
-        </a>
-        .
-      </p>
-    </>
-  );
-  const five = (
-    <a className="email-link" href={`mailto:${email}`}>
-      Contact Me
-    </a>
-  );
+  const isFailed = i => {
+    if (!failure) {
+      return false;
+    }
+    const { index, columns } = failure;
+    const dx = (i % columns) - (index % columns);
+    const dy = Math.floor(i / columns) - Math.floor(index / columns);
+    return Math.hypot(dx, dy) < BLAST_RADIUS;
+  };
 
-  const items = [one, two, three, four, five];
+  const onGridClick = event => {
+    const index = [...grid.current.children].indexOf(event.target);
+    if (index >= 0) {
+      breakAt(index);
+    }
+  };
+
+  const onToggle = () => {
+    if (failure) {
+      setFailure(null);
+      setRun(run + 1);
+    } else {
+      breakAt(Math.floor(Math.random() * TESTS));
+    }
+  };
+
   return (
-    <StyledHeroSection>
-      {items.map((item, i) => (
-        <div key={i} {...anim('fadeup', navDelay + (i + 1) * 100)}>
-          {item}
+    <Field $broken={Boolean(failure)}>
+      <p className="hello">Namaste! I&apos;m Keshav Jha, an SDET.</p>
+      <h1>I break things before your users do.</h1>
+      <div className="intro">
+        <p>
+          I design and build test automation across web, mobile, API and database layers, mostly
+          with Playwright, Selenium and Appium. Currently a Senior QA Engineer at{' '}
+          <a href="https://www.ggwp.com/" target="_blank" rel="noopener noreferrer">
+            GGWP
+          </a>
+          .
+        </p>
+        <div className="actions">
+          <Button as="a" $solid href={`mailto:${email}`}>
+            Mail me
+          </Button>
+          <Button type="button" onClick={onToggle}>
+            {failure ? 'Fix and rerun' : 'Break something'}
+          </Button>
         </div>
-      ))}
-    </StyledHeroSection>
+      </div>
+      <Grid key={run} ref={grid} onClick={onGridClick} aria-hidden="true">
+        {Array.from({ length: TESTS }, (_, i) => (
+          <i key={i} className={isFailed(i) ? 'failed' : undefined} />
+        ))}
+      </Grid>
+      <p className="caption" role="status">
+        {failure
+          ? `Test ${failure.index + 1} failed. Good: you found it, not a user.`
+          : 'Every square is a passing test. Click one to break it.'}
+      </p>
+    </Field>
   );
 };
 

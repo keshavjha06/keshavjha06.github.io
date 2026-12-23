@@ -12,7 +12,7 @@ const { render, routes } = await import(path.join(ssrDir, 'entry-server.js'));
 const { siteMetadata } = await import(path.join(root, 'src/config.js'));
 const template = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 
-const PRELOAD_FONTS = ['Calibre-Regular', 'Calibre-Semibold', 'SFMono-Regular'];
+const PRELOAD_FONTS = ['archivo-latin-standard-normal', 'spline-sans-mono-latin-wght-normal'];
 const assets = fs.readdirSync(path.join(dist, 'assets'));
 const fontPreloads = PRELOAD_FONTS.map(name => {
   const file = assets.find(f => f.startsWith(`${name}-`) && f.endsWith('.woff2'));

@@ -3,35 +3,11 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#0a192f" />
+    <meta name="theme-color" content="#0b6b43" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/icons/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
-    <script>
-      // Show the intro loader once per session on the home page (see src/components/loader.jsx).
-      (function () {
-        var root = document.documentElement;
-        try {
-          if (
-            location.pathname !== '/' ||
-            sessionStorage.getItem('loaderSeen') ||
-            matchMedia('(prefers-reduced-motion: reduce)').matches
-          ) {
-            root.classList.add('no-intro');
-            return;
-          }
-          sessionStorage.setItem('loaderSeen', '1');
-        } catch (e) {
-          root.classList.add('no-intro');
-          return;
-        }
-        root.classList.add('is-loading');
-        setTimeout(function () {
-          root.classList.remove('is-loading');
-        }, 3500);
-      })();
-    </script>
     <!--app-head-->
   </head>
   <body>

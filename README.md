@@ -1,5 +1,5 @@
 <div align="center">
-  <img alt="Logo" src="https://raw.githubusercontent.com/keshavjha06/keshavjha06.github.io/main/src/images/logo.png" width="100" />
+  <img alt="Logo" src="https://raw.githubusercontent.com/keshavjha06/keshavjha06.github.io/main/public/icons/icon-192.png" width="100" />
 </div>
 <h1 align="center">
   Personal Portfolio Website
@@ -51,19 +51,15 @@ Content lives in `content/` as markdown (`featured/`, `jobs/`, `projects/`) and 
    bun run deploy
    ```
 
-## 🎨 Color Reference
+## 🎨 Design
 
-| Color          | Hex                                                                |
-| -------------- | ------------------------------------------------------------------ |
-| Navy           | ![#0a192f](https://placehold.co/15x15/0a192f/0a192f.png) `#0a192f` |
-| Light Navy     | ![#172a45](https://placehold.co/15x15/172a45/172a45.png) `#172a45` |
-| Lightest Navy  | ![#303C55](https://placehold.co/15x15/303C55/303C55.png) `#303C55` |
-| Slate          | ![#8892b0](https://placehold.co/15x15/8892b0/8892b0.png) `#8892b0` |
-| Light Slate    | ![#a8b2d1](https://placehold.co/15x15/a8b2d1/a8b2d1.png) `#a8b2d1` |
-| Lightest Slate | ![#ccd6f6](https://placehold.co/15x15/ccd6f6/ccd6f6.png) `#ccd6f6` |
-| White          | ![#e6f1ff](https://placehold.co/15x15/e6f1ff/e6f1ff.png) `#e6f1ff` |
-| Green          | ![#64ffda](https://placehold.co/15x15/64ffda/64ffda.png) `#64ffda` |
+The site is styled as a test report: green when everything passes, red when something breaks. Colors are CSS variables in `src/styles/GlobalStyle.js`, with light and dark values.
 
-## 🙏 Credits
+| Color | Hex                                                                | Used for                         |
+| ----- | ------------------------------------------------------------------ | -------------------------------- |
+| Pass  | ![#0b6b43](https://placehold.co/15x15/0b6b43/0b6b43.png) `#0b6b43` | Hero, contact, matrix and links  |
+| Fail  | ![#c4261d](https://placehold.co/15x15/c4261d/c4261d.png) `#c4261d` | Broken hero and the 404 page     |
+| Ink   | ![#121a16](https://placehold.co/15x15/121a16/121a16.png) `#121a16` | Text                             |
+| Panel | ![#eef2ef](https://placehold.co/15x15/eef2ef/eef2ef.png) `#eef2ef` | Experience section, matrix cells |
 
-The design is based on [v4](https://github.com/bchiang7/v4) by Brittany Chiang. This version has been rebuilt on Vite, React and Bun, with prerendered pages and performance improvements.
+Fonts are [Archivo](https://fonts.google.com/specimen/Archivo) and [Spline Sans Mono](https://fonts.google.com/specimen/Spline+Sans+Mono), both under the SIL Open Font License.

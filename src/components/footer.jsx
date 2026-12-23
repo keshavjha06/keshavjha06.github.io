@@ -1,79 +1,44 @@
 import styled from 'styled-components';
-import { Icon } from '@components/icons';
-import { socialMedia } from '@config';
+import { socialLinks } from '@config';
 
-const StyledFooter = styled.footer`
-  ${({ theme }) => theme.mixins.flexCenter};
-  flex-direction: column;
-  height: auto;
-  min-height: 70px;
-  padding: 15px;
-  text-align: center;
-`;
-
-const StyledSocialLinks = styled.div`
-  display: none;
-
-  @media (max-width: 768px) {
-    display: block;
-    width: 100%;
-    max-width: 270px;
-    margin: 0 auto 10px;
-    color: var(--light-slate);
-  }
+const Strip = styled.footer`
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 28px;
+  padding: 24px var(--gutter);
+  font-size: 16px;
 
   ul {
-    ${({ theme }) => theme.mixins.flexBetween};
-    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 24px;
     margin: 0;
+    padding: 0;
     list-style: none;
-
-    a {
-      padding: 10px;
-      svg {
-        width: 20px;
-        height: 20px;
-      }
-    }
   }
-`;
-
-const StyledCredit = styled.div`
-  color: var(--light-slate);
-  font-family: var(--font-mono);
-  font-size: var(--fz-xxs);
-  line-height: 1;
 
   a {
-    padding: 10px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 `;
 
 const Footer = () => (
-  <StyledFooter>
-    <StyledSocialLinks>
-      <ul>
-        {socialMedia &&
-          socialMedia.map(({ name, url }, i) => (
-            <li key={i}>
-              <a href={url} aria-label={name}>
-                <Icon name={name} />
-              </a>
-            </li>
-          ))}
-      </ul>
-    </StyledSocialLinks>
-
-    <StyledCredit tabIndex="-1">
-      <a href="https://github.com/bchiang7/v4">
-        <div>
-          Design by Brittany Chiang
-          <br />
-          Built by Keshav Jha
-        </div>
-      </a>
-    </StyledCredit>
-  </StyledFooter>
+  <Strip>
+    <p>Designed and built by Keshav Jha</p>
+    <ul>
+      {socialLinks.map(({ name, url }) => (
+        <li key={name}>
+          <a href={url} target="_blank" rel="noopener noreferrer">
+            {name}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </Strip>
 );
 
 export default Footer;

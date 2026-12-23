@@ -1,39 +1,53 @@
 import { Link } from 'react-router';
 import styled from 'styled-components';
-import { anim, navDelay } from '@utils';
-import { Layout } from '@components';
+import Button from '@components/button';
+import Layout from '@components/layout';
 
-const StyledMainContainer = styled.main`
-  ${({ theme }) => theme.mixins.flexCenter};
-  flex-direction: column;
-`;
-const StyledTitle = styled.h1`
-  color: var(--green);
-  font-family: var(--font-mono);
-  font-size: clamp(100px, 25vw, 200px);
-  line-height: 1;
-`;
-const StyledSubtitle = styled.h2`
-  font-size: clamp(30px, 5vw, 50px);
-  font-weight: 400;
-`;
-const StyledHomeButton = styled(Link)`
-  ${({ theme }) => theme.mixins.bigButton};
-  margin-top: 40px;
+const Section = styled.section`
+  display: grid;
+  gap: 32px;
+  align-content: center;
+  justify-items: start;
+  min-height: 75vh;
+  padding: var(--band) var(--gutter);
+  background: var(--fail);
+  color: var(--on-field);
+
+  h1 {
+    font-size: clamp(42px, 8vw, 96px);
+    font-weight: 800;
+    font-stretch: 116%;
+    letter-spacing: -0.035em;
+  }
+
+  dl {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 6px 24px;
+    margin: 0;
+    font: 400 17px/1.5 var(--mono);
+  }
+
+  dd {
+    margin: 0;
+  }
 `;
 
-const NotFoundPage = () => {
-  const { className, style } = anim('fadeup', navDelay);
-
-  return (
-    <Layout title="Page Not Found">
-      <StyledMainContainer className={`fillHeight ${className}`} style={style}>
-        <StyledTitle>404</StyledTitle>
-        <StyledSubtitle>Page Not Found</StyledSubtitle>
-        <StyledHomeButton to="/">Go Home</StyledHomeButton>
-      </StyledMainContainer>
-    </Layout>
-  );
-};
+const NotFoundPage = () => (
+  <Layout title="Page not found">
+    <Section>
+      <h1>This page failed</h1>
+      <dl>
+        <dt>Expected</dt>
+        <dd>a page at this address</dd>
+        <dt>Received</dt>
+        <dd>404, not found</dd>
+      </dl>
+      <Button as={Link} $solid to="/">
+        Go to the home page
+      </Button>
+    </Section>
+  </Layout>
+);
 
 export default NotFoundPage;

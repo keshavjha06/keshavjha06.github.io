@@ -1,184 +1,155 @@
-import { useEffect, useRef } from 'react';
-import avatar from '@images/me.jpeg?w=300;600&format=avif;webp&as=picture';
-import Picture from '@components/picture';
 import styled from 'styled-components';
-import { srConfig } from '@config';
-import sr from '@utils/sr';
-import { usePrefersReducedMotion } from '@hooks';
+import avatar from '@images/me.jpeg?w=400;800&format=avif;webp&as=picture';
+import Picture from '@components/picture';
+import { coverage, languages, layers } from '@config';
 
-const StyledAboutSection = styled.section`
-  max-width: 900px;
+const Section = styled.section`
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 40px clamp(40px, 7vw, 96px);
+  padding: var(--band) var(--gutter);
 
-  .inner {
+  .bio {
     display: grid;
-    grid-template-columns: 3fr 2fr;
-    grid-gap: 50px;
-
-    @media (max-width: 768px) {
-      display: block;
-    }
-  }
-`;
-const StyledText = styled.div`
-  ul.skills-list {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(140px, 200px));
-    grid-gap: 0 10px;
-    padding: 0;
-    margin: 20px 0 0 0;
-    overflow: hidden;
-    list-style: none;
-
-    li {
-      position: relative;
-      margin-bottom: 10px;
-      padding-left: 20px;
-      font-family: var(--font-mono);
-      font-size: var(--fz-xs);
-
-      &:before {
-        content: '▹';
-        position: absolute;
-        left: 0;
-        color: var(--green);
-        font-size: var(--fz-sm);
-        line-height: 12px;
-      }
-    }
-  }
-`;
-const StyledPic = styled.div`
-  position: relative;
-  max-width: 300px;
-
-  @media (max-width: 768px) {
-    margin: 50px auto 0;
-    width: 70%;
+    gap: 20px;
+    align-content: start;
   }
 
-  .wrapper {
-    ${({ theme }) => theme.mixins.boxShadow};
-    display: block;
-    position: relative;
+  .bio img {
     width: 100%;
-    border-radius: var(--border-radius);
-    background-color: var(--green);
+    max-width: 420px;
+    margin-bottom: 12px;
+    border-radius: 3px;
+  }
 
-    &:hover,
-    &:focus {
-      outline: 0;
-      transform: translate(-4px, -4px);
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+`;
 
-      &:after {
-        transform: translate(8px, 8px);
-      }
+const Matrix = styled.table`
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
 
-      .img {
-        filter: none;
-        mix-blend-mode: normal;
-      }
+  caption {
+    padding-bottom: 20px;
+    text-align: left;
+  }
+
+  caption strong {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+
+  th {
+    font-weight: 550;
+    text-align: left;
+  }
+
+  thead th {
+    padding: 0 0 10px;
+    color: var(--muted);
+    font-size: 14px;
+    text-align: center;
+  }
+
+  thead th:first-child {
+    width: 34%;
+    text-align: left;
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--rule);
+  }
+
+  tbody th {
+    padding: 11px 8px 11px 0;
+    font-size: 16px;
+    line-height: 1.3;
+  }
+
+  td {
+    padding: 3px;
+  }
+
+  td span {
+    display: block;
+    height: 34px;
+    border-radius: 2px;
+    background: var(--panel);
+  }
+
+  td.covered span {
+    background: var(--bar);
+  }
+
+  @media (max-width: 480px) {
+    thead th {
+      font-size: 13px;
     }
 
-    .img {
-      position: relative;
-      border-radius: var(--border-radius);
-      mix-blend-mode: multiply;
-      filter: grayscale(100%) contrast(1);
-      transition: var(--transition);
+    tbody th {
+      font-size: 15px;
     }
 
-    &:before,
-    &:after {
-      content: '';
-      display: block;
-      position: absolute;
-      width: 100%;
-      height: 100%;
-      border-radius: var(--border-radius);
-      transition: var(--transition);
-    }
-
-    &:before {
-      top: 0;
-      left: 0;
-      background-color: var(--navy);
-      mix-blend-mode: screen;
-    }
-
-    &:after {
-      border: 2px solid var(--green);
-      top: 14px;
-      left: 14px;
-      z-index: -1;
+    td {
+      padding: 2px;
     }
   }
 `;
 
-const About = () => {
-  const revealContainer = useRef(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    sr.reveal(revealContainer.current, srConfig());
-  }, []);
-
-  const skills = [
-    'JavaScript',
-    'Playwright',
-    'Python',
-    'Pytest',
-    'Java',
-    'Selenium',
-    'Appium',
-    'REST Assured',
-    'BDD Cucumber',
-    'TestNG / Maven',
-    'API Testing',
-    'Jenkins (CI/CD)',
-    'SQL / DB Testing',
-    'k6',
-    'Docker',
-    'BrowserStack',
-  ];
-
-  return (
-    <StyledAboutSection id="about" ref={revealContainer}>
-      <h2 className="numbered-heading">About Me</h2>
-
-      <div className="inner">
-        <StyledText>
-          <div>
-            <p>
-              Hello! I&apos;m a Software Development Engineer in Test with experience across the
-              full quality stack, from manual and functional testing to building scalable automation
-              frameworks from scratch.
-            </p>
-
-            <p>
-              I care about building tests that are fast, readable, and actually catch issues before
-              they become someone else&apos;s problem.
-            </p>
-
-            <p>Here are a few technologies I&apos;ve been working with recently:</p>
-          </div>
-
-          <ul className="skills-list">
-            {skills && skills.map((skill, i) => <li key={i}>{skill}</li>)}
-          </ul>
-        </StyledText>
-
-        <StyledPic>
-          <div className="wrapper">
-            <Picture image={avatar} sizes="300px" className="img" alt="Avatar" />
-          </div>
-        </StyledPic>
-      </div>
-    </StyledAboutSection>
-  );
-};
+const About = () => (
+  <Section id="about">
+    <div className="bio">
+      <Picture image={avatar} sizes="(max-width: 860px) 90vw, 420px" alt="Keshav Jha" />
+      <h2>About me</h2>
+      <p>
+        I&apos;m a Software Development Engineer in Test with experience across the full quality
+        stack, from manual and functional testing to building scalable automation frameworks from
+        scratch.
+      </p>
+      <p>
+        I care about building tests that are fast, readable, and actually catch issues before they
+        become someone else&apos;s problem.
+      </p>
+    </div>
+    <div>
+      <Matrix>
+        <caption>
+          <strong>What I test, and with what</strong>
+          Written in {languages.slice(0, -1).join(', ')} and {languages.at(-1)}.
+        </caption>
+        <thead>
+          <tr>
+            <th scope="col">Tool</th>
+            {layers.map(layer => (
+              <th key={layer} scope="col">
+                {layer}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {coverage.map(({ tool, covers }) => (
+            <tr key={tool}>
+              <th scope="row">{tool}</th>
+              {layers.map(layer => {
+                const covered = covers.includes(layer);
+                return (
+                  <td key={layer} className={covered ? 'covered' : undefined}>
+                    <span>{covered && <span className="sr-only">Yes</span>}</span>
+                  </td>
+                );
+              })}
+            </tr>
+          ))}
+        </tbody>
+      </Matrix>
+    </div>
+  </Section>
+);
 
 export default About;

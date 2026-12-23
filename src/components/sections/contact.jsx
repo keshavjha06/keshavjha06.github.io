@@ -1,74 +1,44 @@
-import { useEffect, useRef } from 'react';
 import styled from 'styled-components';
-import { srConfig, email } from '@config';
-import sr from '@utils/sr';
-import { usePrefersReducedMotion } from '@hooks';
+import Button from '@components/button';
+import { email } from '@config';
 
-const StyledContactSection = styled.section`
-  max-width: 600px;
-  margin: 0 auto 100px;
-  text-align: center;
+const Section = styled.section`
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 28px clamp(32px, 6vw, 80px);
+  align-items: end;
+  padding: var(--band) var(--gutter);
+  background: var(--pass);
+  color: var(--on-field);
 
-  @media (max-width: 768px) {
-    margin: 0 auto 50px;
+  h2 {
+    font-size: clamp(42px, 8vw, 96px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
   }
 
-  .overline {
-    display: block;
-    margin-bottom: 20px;
-    color: var(--green);
-    font-family: var(--font-mono);
-    font-size: var(--fz-md);
-    font-weight: 400;
-
-    &:before {
-      bottom: 0;
-      font-size: var(--fz-sm);
-    }
-
-    &:after {
-      display: none;
-    }
+  p {
+    margin-bottom: 24px;
   }
 
-  .title {
-    font-size: clamp(40px, 5vw, 60px);
-  }
-
-  .email-link {
-    ${({ theme }) => theme.mixins.bigButton};
-    margin-top: 50px;
+  @media (max-width: 860px) {
+    grid-template-columns: minmax(0, 1fr);
   }
 `;
 
-const Contact = () => {
-  const revealContainer = useRef(null);
-  const prefersReducedMotion = usePrefersReducedMotion();
-
-  useEffect(() => {
-    if (prefersReducedMotion) {
-      return;
-    }
-
-    sr.reveal(revealContainer.current, srConfig());
-  }, []);
-
-  return (
-    <StyledContactSection id="contact" ref={revealContainer}>
-      <h2 className="numbered-heading overline">What&apos;s Next?</h2>
-
-      <h2 className="title">Get In Touch</h2>
-
+const Contact = () => (
+  <Section id="contact">
+    <h2>Get in touch</h2>
+    <div>
       <p>
-        My inbox is always open. Whether you have a question or just want to say hello, I&apos;ll
-        try my best to get back to you! Feel free to mail me about any relevant job updates.
+        My inbox is always open. Whether you have a question, a relevant role or just want to say
+        hello, I&apos;ll try my best to get back to you.
       </p>
-
-      <a className="email-link" href={`mailto:${email}`}>
-        Mail Me
-      </a>
-    </StyledContactSection>
-  );
-};
+      <Button as="a" $solid href={`mailto:${email}`}>
+        Mail me
+      </Button>
+    </div>
+  </Section>
+);
 
 export default Contact;

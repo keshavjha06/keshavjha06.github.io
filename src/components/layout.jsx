@@ -1,72 +1,39 @@
 import { useEffect } from 'react';
-import { useLocation } from 'react-router';
-import styled, { ThemeProvider } from 'styled-components';
-import { Head, Loader, Nav, Social, Email, Footer } from '@components';
-import { GlobalStyle, theme } from '@styles';
+import { useLocation, useNavigationType } from 'react-router';
+import GlobalStyle from '@styles/GlobalStyle';
+import Head from './head';
+import Header from './header';
+import Footer from './footer';
 
-const StyledContent = styled.div`
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
-`;
-
-const Layout = ({ children, title }) => {
-  const location = useLocation();
-  const isHome = location.pathname === '/';
-
-  const handleExternalLinks = () => {
-    const allLinks = Array.from(document.querySelectorAll('a'));
-    if (allLinks.length > 0) {
-      allLinks.forEach(link => {
-        if (link.host !== window.location.host) {
-          link.setAttribute('rel', 'noopener noreferrer');
-          link.setAttribute('target', '_blank');
-        }
-      });
-    }
-  };
+const Layout = ({ title, children }) => {
+  const { hash, key } = useLocation();
+  const navigation = useNavigationType();
 
   useEffect(() => {
-    if (location.hash) {
-      const id = location.hash.substring(1);
-      setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.scrollIntoView();
-          el.focus();
-        }
-      }, 0);
+    // The browser restores the position itself on load, back and forward.
+    if (navigation === 'POP') {
+      return;
     }
-
-    handleExternalLinks();
-  }, [location.hash]);
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) {
+      target.scrollIntoView();
+    } else {
+      window.scrollTo(0, 0);
+    }
+  }, [hash, key, navigation]);
 
   return (
     <>
       <Head title={title} />
-
-      <div id="root">
-        <ThemeProvider theme={theme}>
-          <GlobalStyle />
-
-          <a className="skip-to-content" href="#content">
-            Skip to Content
-          </a>
-
-          {isHome && <Loader />}
-
-          <StyledContent>
-            <Nav isHome={isHome} />
-            <Social isHome={isHome} />
-            <Email isHome={isHome} />
-
-            <div id="content">
-              {children}
-              <Footer />
-            </div>
-          </StyledContent>
-        </ThemeProvider>
-      </div>
+      <GlobalStyle />
+      <a className="skip" href="#main">
+        Skip to main content
+      </a>
+      <Header />
+      <main id="main" tabIndex={-1} style={{ outline: 0 }}>
+        {children}
+      </main>
+      <Footer />
     </>
   );
 };

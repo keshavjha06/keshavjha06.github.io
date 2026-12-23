@@ -1,74 +1,45 @@
 export const siteMetadata = {
   title: 'Keshav Jha',
-  description: 'Keshav Jha is a SDET, who loves learning new things.',
+  description:
+    'Keshav Jha is an SDET who builds test automation for web, mobile, API and database layers.',
   siteUrl: 'https://keshavjha06.github.io',
   image: '/og.png', // Path to an image in the 'public' folder
   twitterUsername: '@keshavjha06',
 };
 
-const config = {
-  email: 'keshavjha0610@gmail.com',
+export const email = 'keshavjha0610@gmail.com';
+export const resume = '/Keshav_SDET.pdf';
 
-  socialMedia: [
-    {
-      name: 'GitHub',
-      url: 'https://github.com/keshavjha06',
-    },
-    {
-      name: 'Linkedin',
-      url: 'https://www.linkedin.com/in/keshavjha06/',
-    },
-    {
-      name: 'Instagram',
-      url: 'https://www.instagram.com/_keshav_jha',
-    },
-    {
-      name: 'Twitter',
-      url: 'https://twitter.com/keshavjha06',
-    },
-  ],
+export const navLinks = [
+  { name: 'About', to: '/#about' },
+  { name: 'Experience', to: '/#experience' },
+  { name: 'Projects', to: '/#projects' },
+  { name: 'Contact', to: '/#contact' },
+];
 
-  navLinks: [
-    {
-      name: 'About',
-      url: '/#about',
-    },
-    {
-      name: 'Experience',
-      url: '/#jobs',
-    },
-    {
-      name: 'Projects',
-      url: '/#projects',
-    },
-    {
-      name: 'Contact',
-      url: '/#contact',
-    },
-  ],
+export const socialLinks = [
+  { name: 'GitHub', url: 'https://github.com/keshavjha06' },
+  { name: 'LinkedIn', url: 'https://www.linkedin.com/in/keshavjha06/' },
+  { name: 'Instagram', url: 'https://www.instagram.com/_keshav_jha' },
+  { name: 'Twitter', url: 'https://twitter.com/keshavjha06' },
+];
 
-  colors: {
-    green: '#64ffda',
-    navy: '#0a192f',
-    darkNavy: '#020c1b',
-  },
+export const languages = ['JavaScript', 'Python', 'Java'];
 
-  srConfig: (delay = 200, viewFactor = 0.25) => ({
-    origin: 'bottom',
-    distance: '20px',
-    duration: 500,
-    delay,
-    rotate: { x: 0, y: 0, z: 0 },
-    opacity: 0,
-    scale: 1,
-    easing: 'cubic-bezier(0.645, 0.045, 0.355, 1)',
-    mobile: true,
-    reset: false,
-    useDelay: 'always',
-    viewFactor,
-    viewOffset: { top: 0, right: 0, bottom: 0, left: 0 },
-  }),
-};
-
-export const { email, socialMedia, navLinks, colors, srConfig } = config;
-export default config;
+// The coverage matrix in the About section: which layers each tool is used on.
+export const layers = ['Web', 'Mobile', 'API', 'Data', 'Load', 'CI'];
+export const coverage = [
+  { tool: 'Playwright', covers: ['Web', 'API'] },
+  { tool: 'Selenium', covers: ['Web'] },
+  { tool: 'Appium', covers: ['Mobile'] },
+  { tool: 'REST Assured', covers: ['API'] },
+  { tool: 'Pytest', covers: ['API'] },
+  { tool: 'BDD Cucumber', covers: ['Web', 'API'] },
+  { tool: 'TestNG / Maven', covers: ['Web', 'Mobile', 'API'] },
+  { tool: 'SQL', covers: ['Data'] },
+  { tool: 'k6', covers: ['Load'] },
+  { tool: 'JMeter', covers: ['Load'] },
+  { tool: 'BrowserStack', covers: ['Web', 'Mobile'] },
+  { tool: 'Jenkins', covers: ['CI'] },
+  { tool: 'Docker', covers: ['CI'] },
+];
