@@ -18,12 +18,9 @@ export default defineConfig({
     alias: {
       '@components': src('components'),
       '@config': src('config.js'),
-      '@fonts': src('fonts'),
-      '@hooks': src('hooks'),
       '@images': src('images'),
       '@pages': src('pages'),
       '@styles': src('styles'),
-      '@utils': src('utils'),
     },
   },
   ssr: {
