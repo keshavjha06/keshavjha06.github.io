@@ -38,7 +38,7 @@ Things that depend on each other:
 - **Head tags**: `src/components/head.jsx` renders `<title>`, `<meta>` and `<link>` tags inline, and React 19 hoists them to the start of the SSR output. `entry-server.jsx` moves them into `<head>` and marks them `data-prerender`. `entry-client.jsx` removes those tags before it hydrates.
 - **Hydration**: the prerendered container carries `data-route`. The client hydrates only when that value matches `routeFor(location.pathname)`. Otherwise it does a fresh client render, which covers hosts that serve a fallback page.
 - **styled-components SSR**: styles are collected with `ServerStyleSheet`. The SWC plugin runs with `ssr: true`, and `styled-components` is listed in `ssr.noExternal` in `vite.config.js`.
-- Code that runs during render must be SSR-safe. Guard `window` and `document` access, or put it in effects. For example, `src/utils/sr.js` is a custom IntersectionObserver reveal used in place of ScrollReveal.
+- Code that runs during render must be SSR-safe. Guard `window` and `document` access, or put it in effects.
 
 ### Content
 
@@ -52,12 +52,14 @@ Each entry is `{ frontmatter, html }`. The markdown is converted with remark/reh
 
 - **Sorting** is by the `date` frontmatter field, compared as strings with numeric collation. `featured` is ascending. `jobs` and `projects` are descending. `date` can be an ISO date or a plain ordering number.
 - **`cover`** frontmatter is a path relative to the markdown file. It is turned into a `vite-imagetools` import (`?w=400;700;1050&format=avif;webp&as=picture`) and rendered with `src/components/picture.jsx`.
-- **`showInProjects: false`** hides a project from the home-page projects grid. It still appears on `/archive`.
+- **`showInProjects: false`** hides a project from the home-page projects list. It still appears on `/archive`.
 - In dev, editing a `.md` file invalidates the virtual module and triggers a full reload.
 
 ### Conventions
 
-- Import aliases (`@components`, `@config`, `@hooks`, `@images`, `@pages`, `@styles`, `@utils`, `@fonts`) are defined in both `vite.config.js` and `jsconfig.json`. Keep the two in sync.
-- Site metadata, social links, nav links, colors and reveal config live in `src/config.js`.
-- Theme tokens and mixins are in `src/styles/`. Components use them via `theme.mixins.*`. The color palette is documented in `README.md`.
+- Import aliases (`@components`, `@config`, `@images`, `@pages`, `@styles`) are defined in both `vite.config.js` and `jsconfig.json`. Keep the two in sync.
+- Site metadata, social links, nav links and the skills coverage matrix live in `src/config.js`.
+- Design tokens (colors with light/dark values, fonts, spacing) are CSS variables in `src/styles/GlobalStyle.js`. There is no styled-components theme. Each component defines its own styles.
+- Fonts come from `@fontsource-variable/*`. `scripts/prerender.js` preloads them by file name, so update it when changing fonts.
+- Job `url` frontmatter is optional; without it, the "Visit" link is left out.
 - ESLint enforces `no-unused-vars` and `react-hooks/rules-of-hooks`. `react/prop-types` is off.
