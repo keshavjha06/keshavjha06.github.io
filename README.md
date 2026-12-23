@@ -50,16 +50,3 @@ Content lives in `content/` as markdown (`featured/`, `jobs/`, `projects/`) and 
    ```sh
    bun run deploy
    ```
-
-## 🎨 Design
-
-The site is styled as a test report: green when everything passes, red when something breaks. Colors are CSS variables in `src/styles/GlobalStyle.js`, with light and dark values.
-
-| Color | Hex                                                                | Used for                         |
-| ----- | ------------------------------------------------------------------ | -------------------------------- |
-| Pass  | ![#0b6b43](https://placehold.co/15x15/0b6b43/0b6b43.png) `#0b6b43` | Hero, contact, matrix and links  |
-| Fail  | ![#c4261d](https://placehold.co/15x15/c4261d/c4261d.png) `#c4261d` | Broken hero and the 404 page     |
-| Ink   | ![#121a16](https://placehold.co/15x15/121a16/121a16.png) `#121a16` | Text                             |
-| Panel | ![#eef2ef](https://placehold.co/15x15/eef2ef/eef2ef.png) `#eef2ef` | Experience section, matrix cells |
-
-Fonts are [Archivo](https://fonts.google.com/specimen/Archivo) and [Spline Sans Mono](https://fonts.google.com/specimen/Spline+Sans+Mono), both under the SIL Open Font License.
